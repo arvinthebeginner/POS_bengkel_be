@@ -1,5 +1,5 @@
 from bson.objectid import ObjectId
-from datetime import datetime
+from datetime import datetime, timezone
 from connection import get_db
 
 db = get_db()
@@ -164,3 +164,56 @@ class TransaksiModel:
     @staticmethod
     def get_by_branch(branch_id):
         return list(transaksi_collection.find({'branch_id': ObjectId(branch_id)}))
+
+
+# ==============================
+#  PASSWORD RESET MODEL
+# ==============================s
+password_reset_collection = db['VMS_PasswordReset']
+
+class PasswordResetModel:
+    @staticmethod
+    def insert_token(user_id, token_hash, expires_at):
+        return password_reset_collection.insert_one({
+            'user_id': ObjectId(user_id),
+            'token_hash': token_hash,
+            'expires_at': expires_at,
+            'created_at': datetime.now(timezone.utc),
+        })
+
+    @staticmethod
+    def find_by_hash(token_hash):
+        return password_reset_collection.find_one({'token_hash': token_hash})
+
+    @staticmethod
+    def delete_by_hash(token_hash):
+        return password_reset_collection.delete_one({'token_hash': token_hash})
+
+    @staticmethod
+    def delete_by_user(user_id):
+        """Hanguskan token lama saat user minta link baru."""
+        return password_reset_collection.delete_many({'user_id': ObjectId(user_id)})
+
+
+# ==============================
+#  RATE LIMIT MODEL
+# ==============================
+rate_limit_collection = db['VMS_RateLimit']
+
+class RateLimitModel:
+    @staticmethod
+    def find_recent(scope, key, since):
+        """Percobaan dalam jendela waktu, urut dari yang paling lama."""
+        return list(
+            rate_limit_collection
+            .find({'scope': scope, 'key': key, 'at': {'$gte': since}})
+            .sort('at', 1)
+        )
+
+    @staticmethod
+    def record_attempt(scope, key):
+        return rate_limit_collection.insert_one({
+            'scope': scope,
+            'key': key,
+            'at': datetime.now(timezone.utc),
+        })
