@@ -7,3 +7,5 @@ server.log
 .git
 .gitignore
 API_DOCS.md
+tests
+requirements-dev.txt

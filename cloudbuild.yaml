@@ -1,4 +1,12 @@
 steps:
+  - name: 'python:3.11-slim'
+    entrypoint: bash
+    args:
+      - '-c'
+      - |
+        pip install --no-cache-dir -r requirements-dev.txt
+        pytest
+
   - name: 'gcr.io/cloud-builders/docker'
     args: ['build', '-t', 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/vms-api/vms-api:$COMMIT_SHA', '.']
 
