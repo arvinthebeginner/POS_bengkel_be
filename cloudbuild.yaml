@@ -23,6 +23,12 @@ steps:
       - --region=asia-southeast2
       - --platform=managed
       - --max-instances=3
+      - --update-secrets=SMTP_PASSWORD=SMTP_PASSWORD:latest
+      - --update-env-vars=SMTP_USER=${_SMTP_USER},RESET_PASSWORD_URL=${_RESET_PASSWORD_URL}
+
+substitutions:
+  _SMTP_USER: arvintungadi@gmail.com
+  _RESET_PASSWORD_URL: http://localhost:3000/reset-password
 
 images:
   - 'asia-southeast2-docker.pkg.dev/$PROJECT_ID/vms-api/vms-api:$COMMIT_SHA'
