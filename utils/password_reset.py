@@ -56,7 +56,7 @@ def consume_token(raw_token):
 
 
 def build_reset_email(username, reset_link):
-    subject = "Reset Password VMS Bengkel"
+    subject = "Reset Password Pratama Motor"
     text_body = (
         f"Halo {username},\n\n"
         "Kami menerima permintaan reset password untuk akun Anda.\n"

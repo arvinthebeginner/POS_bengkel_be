@@ -27,7 +27,7 @@ steps:
       - --update-env-vars=SMTP_USER=${_SMTP_USER},RESET_PASSWORD_URL=${_RESET_PASSWORD_URL}
 
 substitutions:
-  _SMTP_USER: arvintungadi@gmail.com
+  _SMTP_USER: resetpsswrd77@gmail.com
   _RESET_PASSWORD_URL: http://localhost:3000/reset-password
 
 images:
